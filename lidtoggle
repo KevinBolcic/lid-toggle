@@ -1,0 +1,13 @@
+#!/bin/bash
+# Toggle lid-closed sleep on macOS. Requires sudoers NOPASSWD rule for pmset
+# (see install.sh / README).
+cur=$(pmset -g | awk '/SleepDisabled/ {print $2}')
+if [ "$cur" = "1" ]; then
+  sudo pmset -a disablesleep 0
+  osascript -e 'display notification "Lid-closed sleep: NORMAL (will sleep)" with title "Lid Toggle"'
+else
+  sudo pmset -a disablesleep 1
+  osascript -e 'display notification "Lid-closed sleep: DISABLED (stays awake)" with title "Lid Toggle"'
+fi
+# Update the SwiftBar menu bar icon immediately, if SwiftBar is installed
+open -g 'swiftbar://refreshallplugins' 2>/dev/null || true
