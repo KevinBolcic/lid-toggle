@@ -2,6 +2,8 @@
 
 Keep your MacBook awake with the lid closed — with a menu bar indicator, one-click toggle, and a battery guard so it never drains to zero.
 
+![lid-toggle in the menu bar](docs/menubar.png)
+
 macOS normally sleeps a MacBook the moment you close the lid (unless an external display is connected). `lid-toggle` flips that with one click, and shows the current state in your menu bar at all times:
 
 - **☕ ON** — Mac stays awake with the lid closed
